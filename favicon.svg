@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sport Ranker"
+version = "1.0.0"
+id = "artifacts/sport-tracker"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19896
+
+[services.development]
+run = "pnpm --filter @workspace/sport-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sport-tracker", "run", "build" ]
+publicDir = "artifacts/sport-tracker/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19896"
+BASE_PATH = "/"
